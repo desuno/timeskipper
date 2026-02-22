@@ -1,0 +1,39 @@
+
+    private void TrySpawnFormation()
+    {
+        if (formationEnemyPrefab == null || mainCamera == null) return;
+
+        // Check current level
+        int currentLevel = LevelManager.Instance != null ? LevelManager.Instance.CurrentLevel : 1;
+        if (currentLevel < formationMinLevel) return;
+
+        float camHeight = 2f * mainCamera.orthographicSize;
+        float camWidth = camHeight * mainCamera.aspect;
+        Vector3 camPos = mainCamera.transform.position;
+
+        // Spawn position: Top of screen
+        float spawnY = camPos.y + (camHeight / 2f) + spawnMargin;
+
+        // Calculate total width of formation
+        float totalWidth = (formationCount - 1) * formationSpacing;
+        float startX = camPos.x - (totalWidth / 2f);
+
+        // Spawn enemies in a horizontal line
+        for (int i = 0; i < formationCount; i++)
+        {
+            float xPos = startX + (i * formationSpacing);
+            Vector3 spawnPos = new Vector3(xPos, spawnY, 0f);
+
+            GameObject enemyObj = Instantiate(formationEnemyPrefab, spawnPos, Quaternion.identity);
+            Enemy enemy = enemyObj.GetComponent<Enemy>();
+
+            if (enemy != null)
+            {
+                // Move straight down (Y-)
+                enemy.SetStraightMovement(Vector2.down);
+                // HP/EXP are set in the prefab, so no Initialize() call needed
+            }
+        }
+
+        Debug.Log($"Formation spawned: {formationCount} enemies at level {currentLevel}");
+    }

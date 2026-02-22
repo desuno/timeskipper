@@ -1,0 +1,21 @@
+public enum UpgradeType
+{
+    FireRateUp,
+    MoveSpeedUp,
+    FoodSpawnRateUp,
+    TailShot,
+    ShotPenetration,
+    DetachDamageUp,
+    DetachTypeNormal,
+    DetachTypeBomb,
+    DetachTypeSearch,
+    HealPlayer,
+    ShotCountUp,
+    ShotDamageUp,
+    ExtraShot,
+    PlacementAttack,
+    SearchAttack,
+    ReflectionAttack,
+    SideAttack,
+    ExplosiveAttack
+}
